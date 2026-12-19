@@ -1,0 +1,9 @@
+- species: gastly
+  exp: [0, 2]
+  probability: 0.2
+- species: litwick
+  exp: [0, 2]
+  probabilty: 0.6
+- species: bramblin
+  exp: [0, 2]
+  probability: 0.2

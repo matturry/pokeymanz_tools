@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import argparse
 import dataclasses
 import enum
 
@@ -147,9 +146,11 @@ class SpeciesMove:
         res = PokeDB.move.find_by_key(name)
         name = filter_by_language(res.names)[0].name
         # The move descriptions don't add much, just take one of them
-        description = filter_by_language(res.flavor_text_entries)[-1].flavor_text
+        for desc in filter_by_language(res.flavor_text_entries):
+            if "This move can't be used" not in desc.flavor_text:
+                break
         _type = PokeType(res.type.name)
-        return cls(name, description, _type)
+        return cls(name, desc.flavor_text, _type)
 
 @dataclasses.dataclass
 class EvolutionNode:
@@ -295,16 +296,3 @@ class PokemonSpecies:
         evolution_tree = EvolutionNode.tree_from_chain(res.species.evolution_chain.chain)
         ev_node = evolution_tree.find_evolution(pokemon)
         return cls(name, genus, types, descriptions, moves, sprite_path, evolves_from, ev_node)
-
-
-def parse_args():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('pokemon')
-    return parser.parse_args()
-
-def main(args):
-    p = PokemonSpecies.from_db(args.pokemon)
-    print(p.to_string())
-
-if __name__ == '__main__':
-    main(parse_args())

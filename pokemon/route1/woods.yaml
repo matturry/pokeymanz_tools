@@ -1,0 +1,10 @@
+- species: skwovet
+  exp: [0, 2]
+  probability: 0.49
+- species: pidove
+  exp: [0, 2]
+  probability: 0.49
+- species: rattata
+  exp: 2
+  probability: 0.02
+

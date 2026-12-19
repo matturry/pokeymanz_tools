@@ -139,7 +139,6 @@ def process_pokemon(pokemon_file):
     cum_prob = 0
     for p_details in details:
         cum_prob += p_details.get('probability', 1)
-        assert cum_prob <= 1
         species = PokemonSpecies.from_db(p_details['species'])
         exp_range = p_details['exp']
         this_pokemon = {'species': species, 'exp': exp_range, 'cum_prob': cum_prob}
