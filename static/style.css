@@ -18,7 +18,7 @@
 
 .pokemon img {
 	margin: auto;
-	height: 400px;
+	height: 300px;
 	max-width: 100%;
 }
 
@@ -35,13 +35,31 @@
 	height: 60%;
 }
 
+.layout div.slots {
+	grid-area: moves;
+	height: 20%;
+}
+
 .layout div.description {
 	grid-area: description;
+}
+
+.layout div.items {
+	grid-area: description;
+}
+
+.slots table {
+	width: 100%;
+}
+
+.slots td {
+	width: 50%;
 }
 
 .moves table {
 	width: 100%;
 }
+
 
 .moves th#move {
 	width: 15%;

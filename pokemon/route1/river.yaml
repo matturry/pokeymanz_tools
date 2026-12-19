@@ -1,7 +1,8 @@
-- species: magikarp
-  exp: [0, 2]
-  probability: 0.5
-- species: mudkip
-  exp: [0, 2]
-  probability: 0.5
+pokemon:
+  - species: magikarp
+    exp: [0, 2]
+    probability: 0.5
+  - species: mudkip
+    exp: [0, 2]
+    probability: 0.5
 

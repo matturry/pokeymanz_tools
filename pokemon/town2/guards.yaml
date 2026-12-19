@@ -1,2 +1,3 @@
-- species: machamp
-  exp: 10
+pokemon:
+  - species: machamp
+    exp: 10

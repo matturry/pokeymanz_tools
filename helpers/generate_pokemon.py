@@ -132,9 +132,7 @@ class Pokemon:
                        this_pokemon_moves,
                        toughness_exp)
 
-def process_pokemon(pokemon_file):
-    with open(pokemon_file, 'r') as f:
-        details = yaml.safe_load(f)
+def process_pokemon(details):
     pokemon = []
     cum_prob = 0
     for p_details in details:
@@ -167,7 +165,9 @@ def parse_args():
     return parser.parse_args()
 
 def main(args):
-    pokemon = process_pokemon(args.pokemon)
+    with open(args.pokemon, 'r') as f:
+        details = yaml.safe_load(f)
+    pokemon = process_pokemon(details)
     try:
         while True:
             input("Press key to generate...")

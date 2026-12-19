@@ -1,10 +1,17 @@
 <html>
 <body>
-	<h1>Generators</h1>
+	<h1>Pokemon Generators</h1>
 	<ul>
-		{% for path in paths %}
+		{% for path in pokemon_paths %}
 		<li><a href="pokemon/{{path}}">pokemon/{{path}}</a></li>
 		{% endfor %}
 	</ul>
+	<h1>Trainer Generators</h1>
+	<ul>
+		{% for path in trainer_paths %}
+		<li><a href="trainer/{{path}}">trainer/{{path}}</a></li>
+		{% endfor %}
+	</ul>
+
 </body>
 </html>

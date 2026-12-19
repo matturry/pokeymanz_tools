@@ -1,0 +1,14 @@
+trainer:
+  name: fin
+  items: []
+  pokedollars: 0
+  image: fin.png
+  heart: 1
+  fitness: 1
+  research: 1
+  tatics: 1
+  slots:
+    - sprigatito.yaml
+    - rattata.yaml
+
+

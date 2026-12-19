@@ -1,2 +1,3 @@
-- species: torchic
-  exp: [0, 1]
+pokemon:
+  - species: torchic
+    exp: [0, 1]

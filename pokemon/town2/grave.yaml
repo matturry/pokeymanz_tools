@@ -1,2 +1,3 @@
- - species: mimikyu
-   exp: 2
+pokemon: 
+  - species: mimikyu
+    exp: 2

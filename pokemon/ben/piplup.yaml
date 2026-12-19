@@ -1,12 +1,13 @@
-- species: piplup
-  exp: 2
-  moves:
-    Drill Peck:
-      exp: 1
-    Bubble Beam:
-      exp: 0
-    Tackle:
-      exp: 0
-    Whirlpool:
-      exp: 0
-  toughness_exp: 1
+pokemon:
+  - species: piplup
+    exp: 2
+    moves:
+      Drill Peck:
+        exp: 1
+      Bubble Beam:
+        exp: 0
+      Tackle:
+        exp: 0
+      Whirlpool:
+        exp: 0
+    toughness_exp: 1

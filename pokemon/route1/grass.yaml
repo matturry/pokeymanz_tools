@@ -1,12 +1,13 @@
-- species: rattata
-  exp: [0, 2]
-  probability: 0.29
-- species: pidove
-  exp: [0, 2]
-  probability: 0.29
-- species: skwovet
-  exp: 2
-  probability: 0.02
-- species: turtwig
-  exp: 3
-  probability: 0.4
+pokemon:
+  - species: rattata
+    exp: [0, 2]
+    probability: 0.29
+  - species: pidove
+    exp: [0, 2]
+    probability: 0.29
+  - species: skwovet
+    exp: 2
+    probability: 0.02
+  - species: turtwig
+    exp: 3
+    probability: 0.4

@@ -1,12 +1,13 @@
-- species: pidove
-  exp: 0
-  moves:
-    Razor Wind:
-      exp: 0
-    Air Slash:
-      exp: 0
-    Gust:
-      exp: 0
-    Taunt:
-      exp: 0
-  toughness_exp: 0
+pokemon:
+  - species: pidove
+    exp: 0
+    moves:
+      Razor Wind:
+        exp: 0
+      Air Slash:
+        exp: 0
+      Gust:
+        exp: 0
+      Taunt:
+        exp: 0
+    toughness_exp: 0

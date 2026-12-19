@@ -1,0 +1,15 @@
+trainer:
+  name: Ben
+  items: []
+  pokedollars: 0
+  image: ben.png
+  heart: 1
+  fitness: 1
+  research: 1
+  tatics: 1
+  slots:
+    - piplup.yaml
+    - pidove.yaml
+    - rattata.yaml
+
+

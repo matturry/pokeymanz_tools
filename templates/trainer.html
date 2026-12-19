@@ -1,0 +1,49 @@
+<html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="layout">
+    <div class="pokemon boundary_box">
+	    <div class="keyvalue boundary_box"><div class="key">NAME:</div><div class="value">{{name}}</div></div>
+	    <img src="{{full_path}}/image"></img>
+    </div>
+    <div class="details">
+	    <table>
+		    <tr>
+			    <td class="key">Wounds</td>
+			    <td class="value boundary_box"><input type="checkbox" name="opt1"><input type="checkbox" name="opt2"><input type="checkbox" name="opt3"></td>
+		    </tr>
+		    {% for detail, value in details.items() %}
+		    <tr>
+			    <td class="key">{{detail}}</td>
+			    <td class="value boundary_box">{{value}}</td>
+		    </tr>
+		    {% endfor %}
+		    <tr>
+			    <td class="key notes">Notes</td>
+			    <td class="value boundary_box"></td>
+		    </tr>
+	    </table>
+    </div>
+    <div class="items boundary_box">
+	    {{items}}
+    </div>
+    <div class="slots">
+	    <table>
+		    {% for i in range(num_slots//2) %}
+		    <tr>
+			    <td class="key boundary_box"><a href="{{slots[i * 2].url}}">{{ slots[i*2].name }}</a></td>
+			    <td class="key boundary_box"><a href="{{slots[i * 2 +1].url}}">{{ slots[i*2 + 1].name }}</a></td>
+		    </tr>
+		    {% endfor %}
+		    {% if (num_slots - (num_slots // 2)*2) > 0 %}
+		    <tr>
+			    <td class="key boundary_box"><a href="{{slots[num_slots - 1].url}}">{{ slots[num_slots - 1].name }}</a></td>
+		    </tr>
+		    {% endif %}
+	    </table>
+    </div>
+</div>
+</body>
+</html>
