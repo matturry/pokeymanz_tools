@@ -1,0 +1,13 @@
+pokemon:
+  - species: litwick
+    exp: 1
+    moves:
+      Hex:
+        exp: 1
+      Flame Burst:
+        exp: 0
+      Memento:
+        exp: 0
+      Minimize:
+        exp: 0
+    toughness_exp: 0

@@ -6,7 +6,8 @@ class Trainer:
     def __init__(self, name: str, image: str|None, slots: List[Pokemon],
                  heart: int, fitness: int, research: int, tactics: int,
                  items: List[str] | None = None, pokedollars: int = 0,
-                 hinderences: List[str] | None = None, edges: List[str] | None = None):
+                 calling: str | None = None, hinderences: List[str] | None = None,
+                 edges: List[str] | None = None):
         self.name = name
         self.image = image
         self._heart = heart
@@ -18,6 +19,7 @@ class Trainer:
         self.hinderences = hinderences if hinderences else []
         self.edges = edges if edges else []
         self.slots = slots
+        self.calling = calling if calling else "None"
 
     def dice_from_exp(self, exp):
         dice = D4

@@ -1,0 +1,13 @@
+pokemon:
+  - species: torchic
+    exp: 0
+    moves:
+      Flame Burst:
+        exp: 0
+      Flare Blitz:
+        exp: 0
+      Aerial Ace:
+        exp: 0
+      Growl:
+        exp: 0
+    toughness_exp: 0

@@ -1,14 +1,20 @@
 trainer:
-  name: fin
-  items: []
-  pokedollars: 0
+  name: Fin
+  items:
+    - [Pokeballs, 6],
+    - [Pokedex, 1],
+    - [Health Potion, 2],
+    - [Fishing Rod, 1]
+  calling: Pokemon league grass specialist
+  pokedollars: 45
   image: fin.png
-  heart: 1
-  fitness: 1
-  research: 1
-  tatics: 1
+  heart: 2
+  fitness: 2
+  research: 2
+  tatics: 2
   slots:
     - sprigatito.yaml
     - rattata.yaml
+    - turtwig.yaml
 
 

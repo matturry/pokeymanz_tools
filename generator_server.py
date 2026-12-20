@@ -49,6 +49,9 @@ def trainer(subpath):
             },
             name=trainer.name,
             num_slots=len(trainer.slots),
+            calling = trainer.calling,
+            items=trainer.items,
+            num_items=len(trainer.items),
             slots=[
                 {
                     'name': p.species.name,

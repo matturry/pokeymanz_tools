@@ -105,3 +105,15 @@
 	padding: 10px;
 	margin: 10px;
 }
+
+.items table {
+	width: 100%;
+}
+
+.items td.item {
+	width: 15%;
+}
+
+.items td.item_count {
+	width: 10%;
+}

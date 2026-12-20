@@ -21,13 +21,29 @@
 		    </tr>
 		    {% endfor %}
 		    <tr>
-			    <td class="key notes">Notes</td>
-			    <td class="value boundary_box"></td>
+			    <td class="key calling">Calling</td>
+			    <td class="value boundary_box">{{calling}}</td>
 		    </tr>
 	    </table>
     </div>
     <div class="items boundary_box">
-	    {{items}}
+	<table>
+	{% for i in range(num_items//4) %}
+	<tr>
+		<td class="item">{{items[i*4][0]}}</td><td class="item_count">x{{items[i*4][1]}}</td>
+		<td class="item">{{items[i*4 + 1][0]}}</td><td class="item_count">x{{items[i*4 + 1][1]}}</td>
+		<td class="item">{{items[i*4 + 2][0]}}</td><td class="item_count">x{{items[i*4 + 2][1]}}</td>
+		<td class="item">{{items[i*4 + 3][0]}}</td><td class="item_count">x{{items[i*4 + 3][1]}}</td>
+	</tr>
+	{% endfor %}
+	{% if (num_items - (num_items // 4) * 4) > 0 %}
+	<tr>
+	{% for i in range(num_items - (num_items // 4) * 4) %}
+		<td class="item">{{items[(num_items // 4) * 4 + i][0]}}</td><td class="item_count">x{{items[(num_items // 4) * 4 + i][1]}}</td>
+	{% endfor %}
+	</tr>
+	{% endif %}
+	</table>
     </div>
     <div class="slots">
 	    <table>

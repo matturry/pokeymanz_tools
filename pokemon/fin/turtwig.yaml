@@ -1,0 +1,13 @@
+pokemon:
+  - species: turtwig
+    exp: 3
+    moves:
+      Bite:
+        exp: 1
+      Leech Seed:
+        exp: 0
+      Leafage:
+        exp: 1
+      Growth:
+        exp: 1
+    toughness_exp: 1

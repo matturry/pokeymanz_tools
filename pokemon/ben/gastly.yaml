@@ -1,0 +1,13 @@
+pokemon:
+  - species: gastly
+    exp: 2
+    moves:
+      Toxic:
+        exp: 0
+      Spite:
+        exp: 2
+      Nightmare:
+        exp: 0
+      Hypnosis:
+        exp: 0
+    toughness_exp: 0

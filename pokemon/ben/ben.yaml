@@ -1,15 +1,23 @@
 trainer:
   name: Ben
-  items: []
-  pokedollars: 0
+  items:
+    - [Pokeballs, 10]
+    - [Pokedex, 1]
+    - [Health Potion, 1]
+    - [Fishing Rod, 1]
+  calling: Be the champion
+  pokedollars: 40
   image: ben.png
-  heart: 1
-  fitness: 1
-  research: 1
-  tatics: 1
+  heart: 2
+  fitness: 2
+  research: 2
+  tatics: 2
   slots:
     - piplup.yaml
     - pidove.yaml
     - rattata.yaml
+    - torchic.yaml
+    - gastly.yaml
+    - litwick.yaml
 
 
