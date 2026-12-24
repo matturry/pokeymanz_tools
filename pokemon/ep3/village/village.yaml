@@ -1,0 +1,7 @@
+pokemon:
+  - species: skwovet
+    exp: [2, 4]
+    probability: 0.8
+  - species: skiddo
+    exp: 3
+    probability: 0.2

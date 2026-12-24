@@ -1,0 +1,4 @@
+pokemon:
+  - species: diglett
+    exp: 5
+    toughness_exp: 3

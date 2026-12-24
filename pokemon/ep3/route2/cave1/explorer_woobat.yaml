@@ -1,0 +1,4 @@
+pokemon:
+  - species: woobat
+    exp: 3
+    toughness_exp: 1

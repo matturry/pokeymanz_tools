@@ -1,0 +1,7 @@
+pokemon:
+  - species: woobat
+    exp: [2, 4]
+    probability: 0.6
+  - species: geodude
+    exp: [1, 4]
+    probability: 0.4

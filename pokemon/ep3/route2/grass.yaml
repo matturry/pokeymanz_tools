@@ -1,0 +1,10 @@
+pokemon:
+  - species: pidove
+    exp: [0, 2]
+    probability: 0.34
+  - species: skwovet
+    exp: [1, 4]
+    probability: 0.33
+  - species: skiddo
+    exp: [1, 3]
+    probability: 0.33

@@ -1,9 +1,9 @@
 trainer:
   name: Fin
   items:
-    - [Pokeballs, 6],
-    - [Pokedex, 1],
-    - [Health Potion, 2],
+    - [Pokeballs, 6]
+    - [Pokedex, 1]
+    - [Health Potion, 2]
     - [Fishing Rod, 1]
   calling: Pokemon league grass specialist
   pokedollars: 45

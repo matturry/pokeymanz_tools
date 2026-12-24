@@ -1,0 +1,10 @@
+pokemon:
+  - species: woobat
+    exp: [2, 4]
+    probability: 0.4
+  - species: geodude
+    exp: [1, 4]
+    probability: 0.4
+  - species: larvitar
+    exp: [2, 6]
+    probability: 0.2

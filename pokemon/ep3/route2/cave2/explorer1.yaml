@@ -1,0 +1,15 @@
+trainer:
+  name: Marnix Pebbletide
+  items:
+    - [Pokeball, [1, 5]]
+  calling: Explore
+  pokedollars: [100, 1000]
+  heart: 1
+  fitness: 2
+  research: 3
+  tatics: 2
+  slots:
+    - explorer1_geodude.yaml
+    - explorer1_woobat.yaml
+
+

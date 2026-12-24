@@ -1,0 +1,15 @@
+trainer:
+  name: Talia Flintwing
+  items:
+    - [Pokeball, 2]
+  calling: Explore
+  pokedollars: 100
+  heart: 2
+  fitness: 2
+  research: 2
+  tatics: 2
+  slots:
+    - explorer_geodude.yaml
+    - explorer_woobat.yaml
+
+

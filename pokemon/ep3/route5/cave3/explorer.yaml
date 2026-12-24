@@ -1,0 +1,24 @@
+trainer:
+  name: Finn Shadowglow
+  items:
+    - [Pokeball, [2, 5]]
+  calling: Explore
+  pokedollars: [100, 500]
+  heart: 2
+  fitness: 2
+  research: 2
+  tatics: 2
+  slots:
+    - pokemon:
+      - species: woobat
+        exp: 3
+        toughness_exp: 1
+    - pokemon:
+      - species: geodude
+        exp: 4
+        toughness_exp: 2
+      - species: larvitar
+        exp: 3
+        toughness_exp: 1
+
+

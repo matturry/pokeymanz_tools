@@ -4,16 +4,34 @@ import random
 import pathlib
 import yaml
 
-from flask import Flask, render_template, request, send_file
+from flask import Flask, render_template, request, send_file, redirect
 
 from helpers.generate_pokemon import process_pokemon, generate_pokemon
 from helpers.generate_trainer import generate_trainer
 
 app = Flask(__name__)
 
+def create_tree(items, subpath):
+    tree = {}
+    for i in items:
+        if i.startswith(subpath):
+            components = i.split('/')
+            curr_lvl = tree
+            for i, c in enumerate(components):
+                curr_lvl = curr_lvl.setdefault('/'.join(components[:i+1]), {})
+    return tree
+
+@app.route("/map")
+@app.route("/map/<path:subpath>")
+def map(subpath=""):
+    pokemon_tree = create_tree(app.config.pokemon_details.keys(), subpath)
+    trainer_tree = create_tree(app.config.trainer_details.keys(), subpath)
+    return render_template("index.html", pokemon_tree=pokemon_tree, trainer_tree=trainer_tree)
+
 @app.route("/")
-def main():
-    return render_template("index.html", pokemon_paths=app.config.pokemon_details.keys(), trainer_paths=app.config.trainer_details.keys())
+def index():
+    return redirect("/map")
+
 
 @app.route("/pokemon/<path:subpath>")
 def pokemon(subpath):
@@ -67,6 +85,38 @@ def trainer(subpath):
 def trainer_image(subpath):
     image_path, mime_type = app.config.trainer_details[subpath].get('image')
     return send_file(image_path, mimetype=f'image/{mime_type}')
+
+@app.route("/reload")
+def reload_yaml():
+    app.config.pokemon_details = {}
+    app.config.trainer_details = {}
+    for p in app.config.paths:
+        path = pathlib.Path(p)
+        if path.is_file():
+            print(f"Found {path}")
+            try:
+                generate_from_yaml(path)
+            except Exception as e:
+                print(f"Failed to process {path}: {e}")
+                continue
+        else:
+            assert path.is_dir()
+            print(f"Searching {path}")
+            for f in path.glob('**/*.yaml'):
+                print(f"Found {f}")
+                try:
+                    generate_from_yaml(f)
+                except Exception as e:
+                    print(f"Failed to process {f}: {e}")
+                    continue
+            for f in path.glob('**/*.yml'):
+                print(f"Found {f}")
+                try:
+                    generate_from_yaml(f)
+                except Exception as e:
+                    print(f"Failed to process {f}: {e}")
+                    continue
+    return redirect("/map")
     
 
 def process_trainer(path, details):
@@ -75,6 +125,8 @@ def process_trainer(path, details):
         if isinstance(s, str):
             with open(path.parent / s, 'r') as pf:
                 new_slots.append(process_pokemon(yaml.safe_load(pf)['pokemon']))
+        else:
+            new_slots.append(process_pokemon(s['pokemon']))
     details['slots'] = new_slots
     if 'image' not in details:
         details['image'] = ('static/anon.png', 'png')
@@ -100,20 +152,6 @@ def parse_args():
 
 if __name__ == '__main__':
     args = parse_args()
-    app.config.pokemon_details = {}
-    app.config.trainer_details = {}
-    for p in args.pokemon:
-        path = pathlib.Path(p)
-        if path.is_file():
-            print(f"Found {path}")
-            generate_from_yaml(path)
-        else:
-            assert path.is_dir()
-            print(f"Searching {path}")
-            for f in path.glob('**/*.yaml'):
-                print(f"Found {f}")
-                generate_from_yaml(f)
-            for f in path.glob('**/*.yml'):
-                print(f"Found {f}")
-                generate_from_yaml(f)
+    app.config.paths = args.pokemon
+    reload_yaml()
     app.run()

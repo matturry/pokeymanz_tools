@@ -1,0 +1,4 @@
+pokemon:
+  - species: geodude
+    exp: 4
+    toughness_exp: 2

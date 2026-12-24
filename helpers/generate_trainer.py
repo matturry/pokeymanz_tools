@@ -1,3 +1,5 @@
+import random
+
 from .generate_pokemon import generate_pokemon, Pokemon, D4, D6, D8, D10, D12
 
 DEFAULT_IMAGE = 'anon.png'
@@ -5,7 +7,7 @@ DEFAULT_IMAGE = 'anon.png'
 class Trainer:
     def __init__(self, name: str, image: str|None, slots: List[Pokemon],
                  heart: int, fitness: int, research: int, tactics: int,
-                 items: List[str] | None = None, pokedollars: int = 0,
+                 items: List[str] | None, pokedollars: int,
                  calling: str | None = None, hinderences: List[str] | None = None,
                  edges: List[str] | None = None):
         self.name = name
@@ -46,7 +48,7 @@ class Trainer:
         return self.dice_from_exp(self._research)
 
     @classmethod
-    def generate(cls, heart, fitness, research, tatics, slots, **kwargs):
+    def generate(cls, heart, fitness, research, tatics, slots, items=None, pokedollars=0, **kwargs):
         if not isinstance(heart, int):
             assert len(heart) == 2
             heart = random.randint(*heart)
@@ -64,12 +66,25 @@ class Trainer:
             new_slots.append(generate_pokemon(slot))
         if 'image' not in kwargs:
             kwargs['image'] = DEFAULT_IMAGE
+        new_items = []
+        if items:
+            for item in items:
+                thing, count = item
+                if isinstance(count, list):
+                    assert len(count) == 2
+                    count = random.randint(*count)
+                new_items.append([thing, count])
+        if isinstance(pokedollars, list):
+            assert len(pokedollars) == 2
+            pokedollars = random.randint(*pokedollars)
         return cls(**{**kwargs,
                           'heart': heart,
                           'fitness': fitness,
                           'tactics': tatics,
                           'research': research,
-                          'slots': new_slots})
+                          'slots': new_slots,
+                          'items': new_items,
+                          'pokedollars': pokedollars})
 
 def generate_trainer(details):
     return Trainer.generate(**details)

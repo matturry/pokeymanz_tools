@@ -1,0 +1,7 @@
+pokemon:
+  - species: magikarp
+    exp: [1, 2]
+    probability: 0.8
+  - species: wooper
+    exp: [2, 3]
+    probability: 0.2

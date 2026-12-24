@@ -1,0 +1,8 @@
+pokemon:
+  - species: shuckle
+    exp: [1, 2]
+    probability: 0.8
+  - species: paras
+    exp: [2, 3]
+    probability: 0.2
+

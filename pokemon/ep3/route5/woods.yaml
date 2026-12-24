@@ -1,0 +1,11 @@
+pokemon:
+  - species: skwovet
+    exp: [1, 2]
+    probability: 0.4
+  - species: pidove
+    exp: [2, 3]
+    probability: 0.4
+  - species: deerling
+    exp: 4
+    probability: 0.2
+

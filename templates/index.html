@@ -1,17 +1,36 @@
 <html>
+<head>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
 <body>
+	<a href="/reload">Reload</a>
+	<div id="map_container">
+	<div id="pokemon">
 	<h1>Pokemon Generators</h1>
 	<ul>
-		{% for path in pokemon_paths %}
-		<li><a href="pokemon/{{path}}">pokemon/{{path}}</a></li>
-		{% endfor %}
+	{%- for pokemon, children in pokemon_tree | dictsort recursive %}
+	    {%- if children -%}
+		<li><a href="/map/{{ pokemon }}">{{ pokemon }}</a>
+		<ul>{{ loop(children.items()) }}</ul>
+	    {%- else %}
+		<li><a href="/pokemon/{{ pokemon }}">{{ pokemon }}</a>
+	    {%- endif %}</li>
+	{%- endfor %}
 	</ul>
+	</div>
+	<div class="trainers">
 	<h1>Trainer Generators</h1>
 	<ul>
-		{% for path in trainer_paths %}
-		<li><a href="trainer/{{path}}">trainer/{{path}}</a></li>
-		{% endfor %}
+	{%- for trainer, children in trainer_tree | dictsort recursive %}
+	    {%- if children -%}
+		<li><a href="/map/{{ trainer }}">{{ trainer }}</a>
+		<ul>{{ loop(children.items()) }}</ul>
+	    {%- else %}
+		<li><a href="/trainer/{{ trainer }}">{{ trainer }}</a>
+	    {%- endif %}</li>
+	{%- endfor %}
 	</ul>
-
+	</div>
+	</div>
 </body>
 </html>

@@ -117,3 +117,19 @@
 .items td.item_count {
 	width: 10%;
 }
+
+#map_container {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-areas: "pokemon trainers";
+	height:100%;
+}
+
+
+#map_container div.pokemon {
+	grid-area: pokemon;
+}
+
+#map_container div.trainers {
+	grid-area: trainers;
+}

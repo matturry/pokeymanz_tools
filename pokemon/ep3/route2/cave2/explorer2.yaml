@@ -1,0 +1,15 @@
+trainer:
+  name: Cressa Moonwhistle
+  items:
+    - [Pokeball, [1,10]]
+  calling: Explore
+  pokedollars: [200, 1000]
+  heart: 1
+  fitness: 1
+  research: 4
+  tatics: 3
+  slots:
+    - explorer2_geodude.yaml
+    - explorer2_diglett.yaml
+
+

@@ -41,6 +41,9 @@
 	{% for i in range(num_items - (num_items // 4) * 4) %}
 		<td class="item">{{items[(num_items // 4) * 4 + i][0]}}</td><td class="item_count">x{{items[(num_items // 4) * 4 + i][1]}}</td>
 	{% endfor %}
+	{% for i in range(4 - (num_items - (num_items // 4) * 4)) %}
+		<td class="item"></td><td class="item_count"></td>
+	{% endfor %}
 	</tr>
 	{% endif %}
 	</table>

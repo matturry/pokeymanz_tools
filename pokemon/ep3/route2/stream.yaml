@@ -1,0 +1,8 @@
+pokemon:
+  - species: magikarp
+    exp: 5
+    probability: 0.7
+  - species: lotad
+    exp: [2, 3]
+    probability: 0.3
+

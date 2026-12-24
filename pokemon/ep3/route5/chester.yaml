@@ -1,0 +1,23 @@
+trainer:
+  name: Chester
+  items:
+    - [Pokeball, [2, 10]]
+  calling: Climb the corporate ladder
+  pokedollars: [500, 1000]
+  hinderences:
+    - Minor Bad Rep
+    - Minor Petty
+    - Minor Mean
+  heart: 2
+  fitness: 2
+  research: 2
+  tatics: 2
+  slots:
+    - pokemon:
+        - species: rattata
+          exp: 3
+    - pokemon:
+        - species: torchic
+          exp: 3
+
+
